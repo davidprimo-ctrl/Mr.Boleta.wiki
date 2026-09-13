@@ -1,3 +1,6 @@
+## Listado HU
+- [Listado de Historias](Listado-HU)
+
 ## Diagramas
 
 - [Diagrama de clases](Diagrama-de-clases)
