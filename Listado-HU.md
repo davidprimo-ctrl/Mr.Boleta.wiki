@@ -1,3 +1,5 @@
-| Identificador | Nombre                        | Descripción    |
-| ------------- | ----------------------------- | -------------- |
-| HU01          | Explorar catalogo de eventos  | Como Visitante, quiero ver el catálogo y buscar eventos por nombre, artista, equipo o lugar para encontrar un concierto o evento deportivo, sin necesidad de registrarme. |
+| Identificador | Nombre                         | Descripción    |
+| ------------- | ------------------------------ | -------------- |
+| HU01          | Explorar catalogo de eventos   | Como Visitante, quiero ver el catálogo y buscar eventos por nombre, artista, equipo o lugar para encontrar un concierto o evento deportivo, sin necesidad de registrarme. |
+| HU02          | Consultar detalle de un evento | Como Visitante, quiero consultar el detalle de un evento (afiche, artistas/equipos, fecha, hora, lugar, ciudad y condiciones) y ver si cada localidad está Disponible o Agotada, para decidir si quiero comprar. |
+| HU03          | Registrarme e iniciar sesión   | Como Comprador, quiero registrarme e iniciar sesión con Google o con correo y contraseña para acceder de forma segura a mis compras; si olvido mi contraseña, quiero poder solicitar su recuperación. |
