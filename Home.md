@@ -1,6 +1,7 @@
 # Mr.Boleta (Proyecto Final)
 
 ## Contexto
+Mr.Boleta es una tiquetera virtual para venta de boletas de eventos (enfocada en conciertos y eventos musicales), donde el comprador explora un catalo, elige la localidad y cantidad, inicia sesion con Google y completa el pago mediante la pasarela de pagos Wompi. El sistema reserva los cupos de esa localidad durante 10 minutos mientras se confirma el pago, y una vez aprovado genera un codigo QR unico por cada boleta y lo envia por correo. Ademas del rol Comprador existe un rol Administrador que crea, publica, edita y desactiva los eventos y sus localidades (Con precio y Aforo en pesos colombianos). el backend se construye en Node.js con base de datos SQL.
 
 ## Integrantes
 | Código     | Nombre             |
