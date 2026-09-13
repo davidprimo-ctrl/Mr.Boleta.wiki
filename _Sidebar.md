@@ -1,3 +1,3 @@
 #Diagramas
 
-[Diagrama de clases](url)
+[Diagrama de clases](Diagrama-de-clases)
