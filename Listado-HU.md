@@ -11,4 +11,5 @@
 | HU09          | Publicar y desactivar eventos  | Como Administrador, quiero publicar o desactivar un evento para controlar cuándo es visible para los compradores y evitar ventas cuando ya no aplica. |
 | HU10          | Crear y editar localidades     | Como Administrador, quiero crear y editar las localidades de un evento, con su precio en COP y sus cupos, para definir la oferta y el aforo de cada zona. |
 | HU11          | Ver ventas e ingresos por evento | Como Administrador, quiero ver ventas, ingresos y cupos restantes por evento para hacer seguimiento operativo. |
+| HU12          | Reintentar el pago tras un rechazo | Como Comprador, quiero que se libere mi reserva y poder reintentar el pago si Wompi lo rechaza, para no perder mi compra por un solo intento fallido. |
  
