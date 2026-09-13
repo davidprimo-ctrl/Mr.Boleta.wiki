@@ -4,7 +4,7 @@
 ## Diagramas
 
 - [Diagrama de clases](Diagrama-de-clases)
-- [Diagrama Secuencial](url)
+- [Diagrama Secuencial](Diagrama-Secuencial)
 - [User Flow](User-Flow)
 
 ## MockUps
