@@ -1,0 +1,2 @@
+## 1. lenguajes
+- **TypeScript:** El modelo de dominio (Usuario, Evento, Localidad, Orden, DetalleOrden, Boleta) ya está definido con tipos (id, decimal, datetime, int), y TypeScript nos permite llevarlos directo al código sin reescribirlos, reduciendo errores entre frontend y backend.
