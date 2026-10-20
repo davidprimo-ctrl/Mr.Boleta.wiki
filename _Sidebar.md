@@ -18,3 +18,7 @@
 ## Gestión de Riesgos
 
 - [Gestión de Riesgos](Gestión-de-Riesgos)
+
+## Gestión de la Configuración (GCS)
+
+- [Gestión de la Configuración (GCS)](Gestión-de-la-Configuración-(GCS))
