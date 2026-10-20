@@ -14,3 +14,7 @@
 ## Herramientas que se utilizarán
 
 - [Herramientas](Herramientas)
+
+## Gestión de Riesgos
+
+- [Gestión de Riesgos](Gestión de Riesgos)
