@@ -17,4 +17,4 @@
 
 ## Gestión de Riesgos
 
-- [Gestión de Riesgos](Gestión de Riesgos)
+- [Gestión de Riesgos](Gestión-de-Riesgos)
