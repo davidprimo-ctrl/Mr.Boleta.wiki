@@ -8,4 +8,4 @@ Mr.Boleta es una tiquetera virtual para venta de boletas de eventos (enfocada en
 | ---------- | ------------------ | -------------------- | ----------------------------------------------------------------------------- |
 | 2220241003 | Santiago Primo     | Back-end developer   | Manejo de API, modelo de datos, inventario, ordenes y panel de administrador. |
 | 2220241090 | Juan Berbesí       | Frond-end developer  | Catalogo, búsqueda, detalles, carrito y mis boletas.                          |
-| 2220241016 | Sergio Gutiérrez   | Database developer   | Firebase, Wompi, QR, correo, despliegue, y pruebas de integración.            |
+| 2220241016 | Sergio Gutiérrez   | Database developer   | Neon, Wompi, QR, correo, despliegue, y pruebas de integración.            |
