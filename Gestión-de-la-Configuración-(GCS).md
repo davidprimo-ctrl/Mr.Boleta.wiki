@@ -49,7 +49,7 @@ Mr.Boleta/
 | `develop` | Integración del trabajo del equipo | Rama por defecto; solo recibe cambios por Pull Request |
 | `feature/<nombre>` | Una funcionalidad o tarea | Sale de `develop` y vuelve a `develop` por Pull Request |
 
-**Ramas creadas en este avance:** `feature/frontend-setup`, `feature/config-servicios`, `feature/modelo-datos`, `feature/api-eventos`, `feature/catalogo`, `feature/auth0-login`, `feature/ordenes`, `feature/mapa-comprar`, `feature/pago-simulado`.
+**Ramas creadas en este avance:** `feature/frontend-setup`, `feature/config-servicios`, `feature/modelo-datos`, `feature/api-eventos`, `feature/catalogo`, `feature/auth0-login`, `feature/ordenes`, `feature/mapa-comprar`, `feature/pago-simulado`, `feature/swagger-admin`, `feature/checkin-qr`, `feature/mercadopago` y `fix/mercadopago-init-point`.
 
 
 main ●─────────────────────────────────────────────● v0.2.0
@@ -94,22 +94,42 @@ Se usa **Versionado Semántico** (`MAYOR.MENOR.PARCHE`) con etiquetas de Git:
 |---|---|---|
 | `v0.1.0` | Corte 1 | Documentación inicial, requisitos y diseño |
 | `v0.2.0` | Avance 2 | Catálogo, detalle con mapa de localidades, login con Google, órdenes con reserva de 10 minutos, pago simulado y boletas con QR |
+| `v0.3.0` | Sprint 3 | Swagger, panel de administrador, reporte de ventas (HU09) y pruebas automáticas |
+| `v0.3.1` | Sprint 3 | Check-in de boletas con QR desde la cámara del celular |
+| `v0.3.2` | Sprint 3 | Pagos reales con Mercado Pago Checkout Pro (webhook + confirmación al volver) |
+| `v0.3.3` | Sprint 3 | Corrección de Checkout Pro (`init_point`) y renovación de la reserva al abrir el pago |
+| `v0.3.4` | Sprint 3 | Verificación en vivo de las credenciales de Mercado Pago |
 | `v1.0.0` | Entrega final | Versión completa |
 
 ## 9. Gestión de entornos y variables
 - La configuración sensible **nunca** se escribe en el código: se usan **variables de entorno**.
 - `backend/src/config/env.ts` **valida al arrancar** que existan las variables obligatorias.
 - `.env.example` documenta **qué variables** se necesitan, **sin valores reales**.
-- El proveedor de pagos se cambia **sin tocar código**: `PAYMENT_PROVIDER=mock` o `wompi`.
+- El proveedor de pagos se cambia **sin tocar código**: `PAYMENT_PROVIDER=mock` o `mercadopago`.
 
 | Variable | Parte | Descripción |
 |---|---|---|
 | `DATABASE_URL` | Backend | Conexión a PostgreSQL (Neon) |
 | `AUTH0_DOMAIN`, `AUTH0_AUDIENCE` | Backend | Validación de tokens de Auth0 |
-| `PAYMENT_PROVIDER` | Backend | Pasarela de pagos: `mock` o `wompi` |
+| `PAYMENT_PROVIDER` | Backend | Pasarela de pagos: `mock` o `mercadopago` |
+| `MP_ACCESS_TOKEN` | Backend | Access token de Mercado Pago (pestaña **Prueba** o **Producción**) |
+| `MP_WEBHOOK_SECRET` | Backend | Opcional: si se define, se valida la firma `x-signature` del webhook |
 | `FRONTEND_URL`, `API_URL` | Backend | Direcciones del frontend y del backend |
 | `VITE_API_URL` | Frontend | Dirección de la API |
 | `VITE_AUTH0_DOMAIN`, `VITE_AUTH0_CLIENT_ID`, `VITE_AUTH0_AUDIENCE` | Frontend | Login con Auth0 |
+
+### 9.1 Mercado Pago (Checkout Pro)
+
+- **Entornos:** Mercado Pago usa tokens `APP_USR-...` tanto en prueba como en producción; el entorno lo define la pestaña de credenciales de donde se copia el token. Con la pestaña **Prueba** no se mueve dinero real. Los tokens `TEST-...` también se aceptan.
+- **Monto:** siempre en COP (`currency_id: "COP"`, `unit_price` = total de la orden).
+- **Trazabilidad del pago:** la preferencia lleva `external_reference` = id de la orden; al consultar el pago se usa ese valor para encontrar la orden.
+- **Doble confirmación:** el webhook (`POST /api/pagos/mercadopago/webhook`) y la confirmación del navegador (`POST /api/pagos/mercadopago/confirmar`) hacen lo mismo y son **idempotentes**: la orden se aprueba una sola vez y no se duplican boletas.
+- **Seguridad:** el backend nunca confía en el body del webhook; siempre consulta el pago real a la API de Mercado Pago. La firma HMAC solo se exige si `MP_WEBHOOK_SECRET` está configurado.
+- **Diagnóstico:** `GET /api/pagos/mercadopago/config?verificar=1` confirma que el token es válido y si la cuenta es de prueba, sin exponer el token.
+- **Reserva:** al abrir el checkout se renuevan los 10 minutos de la orden, para que el pago no expire mientras el comprador está en Mercado Pago.
+- **Despliegue:** en Render se configuran `PAYMENT_PROVIDER=mercadopago` y `MP_ACCESS_TOKEN`; el build se dispara desde `main`.
+
+Detalle del flujo y pruebas: [Pagos con Mercado Pago](Pagos-con-Mercado-Pago).
 
 ## 10. Control de dependencias y de la base de datos
 - **Dependencias:** se versiona `package-lock.json` para que todos instalen **exactamente las mismas versiones**. Las críticas se fijan explícitamente (ej. `prisma@7.10.1`, ver riesgo R02).
@@ -131,6 +151,10 @@ Cada funcionalidad se puede rastrear de punta a punta:
 | Órdenes con reserva de 10 minutos | `feature/ordenes` | #9 |
 | Mapa de localidades y botón Comprar | `feature/mapa-comprar` | #__ |
 | Pago simulado y boletas con QR | `feature/pago-simulado` | #__ |
+| Swagger, panel de administrador y reporte HU09 | `feature/swagger-admin` | #__ |
+| Check-in de boletas con QR | `feature/checkin-qr` | #__ |
+| Pagos con Mercado Pago Checkout Pro | `feature/mercadopago` | #__ |
+| Corrección de Checkout Pro y reserva | `fix/mercadopago-init-point` | #__ |
 
 ## 12. Roles en la GCS
 | Rol | Integrante | Responsabilidad |

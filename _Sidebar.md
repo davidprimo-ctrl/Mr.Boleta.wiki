@@ -22,3 +22,7 @@
 ## Gestión de la Configuración (GCS)
 
 - [Gestión de la Configuración (GCS)](Gestión-de-la-Configuración-(GCS))
+
+## Pagos
+
+- [Pagos con Mercado Pago](Pagos-con-Mercado-Pago)

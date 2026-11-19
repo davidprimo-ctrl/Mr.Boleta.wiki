@@ -19,7 +19,7 @@
 
 - "Auth0 (Google):" Servicio de autenticación externo. Delega el inicio de sesión con Google y el manejo seguro de credenciales a un proveedor especializado, en vez de construir y mantener esa lógica dentro del proyecto.
 
-- "Wompi:" Pasarela de pago. Permite simular pagos aprobados y rechazados sin mover dinero real, que es exactamente lo que pide la regla de negocio de reserva de cupos por 10 minutos.
+- "Mercado Pago (Checkout Pro):" Pasarela de pago. Se eligió porque entrega credenciales de prueba sin exigir RUT (a diferencia de Wompi) y permite cobrar en COP con tarjetas y cuentas de prueba, sin mover dinero real. La integración usa el patrón Adaptador, así que el modo simulado (`PAYMENT_PROVIDER=mock`) queda disponible como respaldo.
 
 ## 4. Herramientas de Desarrollo
 - "Git + GitHub": Sistema de control de versiones y repositorio en la nube. Permite que los tres integrantes del equipo (David, Juan Pablo y Sergio) trabajen en paralelo y mantengan el historial de cambios.

@@ -32,7 +32,7 @@ Identificar, analizar y controlar los riesgos que pueden afectar el desarrollo, 
 
 | ID | Riesgo | Categoría | P | I | Nivel | Estrategia | Mitigación (prevenir) | Contingencia (si ocurre) | Responsable | Estado |
 |---|---|---|---|---|---|---|---|---|---|---|
-| R01 | La pasarela Wompi exige RUT y documentos de comercio para entregar llaves sandbox | Externo | 3 | 3 | 🔴 9 | Mitigar | Diseñar los pagos con el patrón Adaptador para no depender de un solo proveedor | Pasarela simulada (`PAYMENT_PROVIDER=mock`) que replica el flujo de Wompi; Wompi queda configurable | Sergio | ⚠️ Materializado – controlado |
+| R01 | La pasarela de pagos exige RUT y documentos de comercio para entregar llaves sandbox (ocurrió con Wompi) | Externo | 3 | 3 | 🔴 9 | Mitigar | Diseñar los pagos con el patrón Adaptador para no depender de un solo proveedor | Se cambió a Mercado Pago Checkout Pro, que da credenciales de prueba sin RUT; el modo simulado (`PAYMENT_PROVIDER=mock`) queda como respaldo | Sergio | ✅ Controlado |
 | R02 | Instalar una versión inestable de una dependencia (Prisma 8 RC) que rompe el proyecto | Técnico | 2 | 2 | 🟡 4 | Mitigar | Fijar versiones estables (`prisma@7.10.1`) y versionar `package-lock.json` | Desinstalar y reinstalar la versión estable; borrar archivos generados | Santiago | ⚠️ Materializado – resuelto |
 | R03 | La base de datos Neon (plan gratis) se suspende por inactividad y las conexiones fallan (error P1001) | Técnico | 3 | 2 | 🔴 6 | Mitigar | Agregar `connect_timeout=30` a la `DATABASE_URL` | Reintentar la conexión; despertar la BD desde la consola de Neon | Sergio | ⚠️ Materializado – resuelto |
 | R04 | Fusionar un Pull Request en la rama equivocada (`main` en vez de `develop`) | Proceso / GCS | 2 | 2 | 🟡 4 | Evitar | Rama por defecto del repositorio = `develop`; revisar la base antes de aprobar | Crear un PR desde la rama de la funcionalidad hacia `develop` | Santiago | ⚠️ Materializado – resuelto |
@@ -55,6 +55,7 @@ Identificar, analizar y controlar los riesgos que pueden afectar el desarrollo, 
 | 2026-10-18 | R03 | La migración falló porque Neon estaba suspendida | `connect_timeout=30` en la URL | Conocer las limitaciones de los planes gratuitos |
 | 2026-10-19 | R04 | El PR de la API se fusionó en `main` | Nuevo PR hacia `develop`; rama por defecto = `develop` | Revisar siempre la rama base antes de fusionar |
 | 2026-10-19 | R12 | Auth0 rechazó el login: "Client is not authorized" | Autorizar *User-delegated access* en la API | Revisar las políticas de acceso de los proveedores de identidad |
+| 2026-11-19 | R01 | Wompi seguía exigiendo RUT; se migró a Mercado Pago Checkout Pro con credenciales de prueba | Adaptador de pagos reemplazado sin tocar órdenes ni boletas; webhook + confirmación al volver, ambos idempotentes | El patrón Adaptador permite cambiar de pasarela sin reescribir la lógica de negocio |
 
 ## 6. Revisión
 Este registro se revisa al final de cada sprint y cada vez que se materializa un riesgo nuevo.
