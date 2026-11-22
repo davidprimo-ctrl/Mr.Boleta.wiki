@@ -3,6 +3,7 @@
 
 ## Diagramas
 
+- [Diagrama de Arquitectura](Diagrama-de-Arquitectura)
 - [Diagrama de clases](Diagrama-de-clases)
 - [Diagrama Secuencial](Diagrama-Secuencial)
 - [User Flow](User-Flow)

@@ -1,12 +1,41 @@
 # Mr.Boleta (Proyecto Final)
 
-## Contexto
-Mr.Boleta es una tiquetera virtual para venta de boletas de eventos (enfocada en conciertos y eventos musicales), donde el comprador explora un catalogo, elige la localidad y cantidad, inicia sesión con Google y completa el pago mediante **Mercado Pago (Checkout Pro)** en pesos colombianos. En el detalle del evento, un
-mapa del recinto muestra las localidades por colores con sus precios, cupos y asientos referenciales. Al crear un evento, el administrador elige el plano: el recinto genérico generado a partir de las localidades o el plano preestablecido del Movistar Arena (Tribuna Fan, Platea 101-106, Piso 2 y Piso 3), con vista previa y localidades sugeridas editables. El sistema reserva los cupos de esa localidad durante 10 minutos mientras se confirma el pago, y una vez aprobado genera un código QR único por cada boleta y lo envía por correo. Además del rol Comprador existe un rol Administrador que crea, publica, edita y desactiva los eventos y sus localidades (Con precio y Aforo en pesos colombianos). el backend se construye en Node.js con base de datos SQL.
+Tiquetera virtual para eventos musicales y conciertos. Versión actual: **v0.3.7** (Entrega Final).
 
-## Grupo de Trabajo
-| Código     | Nombre             | Rol                  | Tareas                                                                        |
-| ---------- | ------------------ | -------------------- | ----------------------------------------------------------------------------- |
-| 2220241003 | Santiago Primo     | Back-end developer   | Manejo de API, modelo de datos, inventario, ordenes y panel de administrador. |
-| 2220241090 | Juan Berbesí       | Frond-end developer  | Catalogo, búsqueda, detalles, carrito y mis boletas.                          |
-| 2220241016 | Sergio Gutiérrez   | Database developer   | Neon, Mercado Pago, QR, correo, despliegue y pruebas de integración.        |
+---
+
+## 🌐 Enlaces del Proyecto
+
+- **Aplicación Web (Producción):** https://mr-boleta.vercel.app
+- **API Backend:** https://mr-boleta-api.onrender.com/api/eventos
+- **Documentación Swagger / OpenAPI 3:** https://mr-boleta-api.onrender.com/api/docs
+- **Repositorio de GitHub:** https://github.com/davidprimo-ctrl/Mr.Boleta
+
+---
+
+## 📋 Contexto del Software
+
+**Mr.Boleta** es una tiquetera virtual desarrollada para la venta de boletas de eventos musicales en Colombia:
+
+1. **Catálogo y Selección Interactiva:** El comprador explora los conciertos disponibles y, en el detalle de cada evento, visualiza un plano interactivo SVG con selector de zonas y precios. El sistema cuenta con tres tipos de planos:
+   - **Recinto genérico:** Generado automáticamente a partir de las localidades creadas.
+   - **Movistar Arena:** Con Tribuna Fan, Platea 101-106, Piso 2 y Piso 3.
+   - **Vive Claro:** Con LPU PIT 1 y 2, Platea 1 y 2, y sillas numeradas 101 a 132.
+2. **Reserva y Concurrencia:** Al iniciar la compra, el sistema descuenta los cupos de forma atómica y los reserva durante **10 minutos**, liberándolos automáticamente si la orden expira.
+3. **Pagos Seguros:** Integración completa con **Mercado Pago Checkout Pro** en pesos colombianos (COP) mediante webhooks idempotentes y verificación criptográfica.
+4. **Boletas Digitales con QR y Correo:** Al confirmarse el pago, se genera un código QR único por boleta (UUID) y se envía automáticamente por correo al comprador vía Nodemailer.
+5. **Panel de Administrador (`/admin`):**
+   - Gestión integral de eventos y localidades (creación, edición de plano/zonas, publicación y desactivación).
+   - **Reporte de ventas (HU09):** Métricas de ventas aprobadas, ingresos en COP, boletas vendidas y aforo restante.
+   - **Control de acceso (Check-in con cámara):** Lector de QR en tiempo real para verificar entradas y prevenir duplicados.
+6. **Arquitectura:** Ver el detalle completo en [Diagrama de Arquitectura](Diagrama-de-Arquitectura).
+
+---
+
+## 👥 Grupo de Trabajo
+
+| Código | Nombre | Rol | Tareas |
+| :--- | :--- | :--- | :--- |
+| 2220241003 | Santiago Primo | Back-end developer | Manejo de API, modelo de datos, inventario, órdenes y panel de administrador. |
+| 2220241090 | Juan Berbesí | Front-end developer | Catálogo, búsqueda, detalles, carrito y mis boletas. |
+| 2220241016 | Sergio Gutiérrez | Database developer | Neon, Mercado Pago, QR, correo, despliegue y pruebas de integración. |
