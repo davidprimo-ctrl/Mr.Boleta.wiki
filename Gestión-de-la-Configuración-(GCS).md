@@ -100,6 +100,7 @@ Se usa **Versionado Semántico** (`MAYOR.MENOR.PARCHE`) con etiquetas de Git:
 | `v0.3.3` | Sprint 3 | Corrección de Checkout Pro (`init_point`) y renovación de la reserva al abrir el pago |
 | `v0.3.4` | Sprint 3 | Verificación en vivo de las credenciales de Mercado Pago |
 | `v0.3.5` | Sprint 3 | Mapa del recinto con secciones de colores, asientos referenciales y zoom |
+| `v0.3.6` | Sprint 3 | Planos preestablecidos (Movistar Arena) con selector y vista previa en el panel |
 | `v1.0.0` | Entrega final | Versión completa |
 
 ## 9. Gestión de entornos y variables
